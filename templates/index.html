@@ -1,0 +1,89 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование аудиторий</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="top">
+    <h1>Бронирование аудиторий</h1>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="rooms-h">
+      <h2 id="rooms-h">Аудитории</h2>
+      <label class="inline">Вместимость от
+        <input type="number" id="minCapacity" min="0" step="1" placeholder="0" inputmode="numeric">
+        мест
+      </label>
+      <ul id="roomList" class="rooms" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="form-h">
+      <h2 id="form-h">Новое бронирование</h2>
+      <form id="bookingForm" novalidate>
+        <div class="field">
+          <label for="room">Аудитория</label>
+          <select id="room" name="room" required></select>
+          <small class="err" data-for="room"></small>
+        </div>
+        <div class="field">
+          <label for="teacher_name">ФИО преподавателя</label>
+          <input id="teacher_name" name="teacher_name" maxlength="150" autocomplete="name" placeholder="Иванов Иван Иванович" required>
+          <small class="err" data-for="teacher_name"></small>
+        </div>
+        <div class="field">
+          <label for="date">Дата</label>
+          <input type="date" id="date" name="date" min="{{ today }}" value="{{ today }}" required>
+          <small class="err" data-for="date"></small>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="start_time">Начало</label>
+            <input type="time" id="start_time" name="start_time" step="300" required>
+            <small class="err" data-for="start_time"></small>
+          </div>
+          <div class="field">
+            <label for="end_time">Окончание</label>
+            <input type="time" id="end_time" name="end_time" step="300" required>
+            <small class="err" data-for="end_time"></small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="purpose">Цель (необязательно)</label>
+          <input id="purpose" name="purpose" maxlength="255" placeholder="Лекция, консультация, экзамен…">
+          <small class="err" data-for="purpose"></small>
+        </div>
+        <div class="alert" id="formAlert" role="alert" hidden></div>
+        <button type="submit" class="primary">Забронировать</button>
+      </form>
+    </section>
+
+    <section class="panel wide" aria-labelledby="cal-h">
+      <div class="cal-head">
+        <h2 id="cal-h">Занятость на день</h2>
+        <label class="inline">Дата
+          <input type="date" id="calDate" value="{{ today }}">
+        </label>
+      </div>
+      <div class="cal-scroll"><div id="calendar" class="calendar" aria-live="polite"></div></div>
+    </section>
+
+    <section class="panel wide" aria-labelledby="list-h">
+      <h2 id="list-h">Текущие бронирования</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Дата</th><th>Время</th><th>Аудитория</th><th>Преподаватель</th><th>Цель</th><th></th></tr></thead>
+          <tbody id="bookingRows"></tbody>
+        </table>
+      </div>
+      <p id="emptyBookings" class="muted" hidden>Бронирований пока нет. Создайте первое в форме выше.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
